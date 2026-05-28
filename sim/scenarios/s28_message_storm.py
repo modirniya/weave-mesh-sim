@@ -23,6 +23,8 @@ N = 100
 class Result:
     metrics: MetricsReport
     mean_dr: float
+    gini: float
+    fraction_above_half: float
 
 
 def run(seed: int = SEED) -> Result:
@@ -38,18 +40,27 @@ def run(seed: int = SEED) -> Result:
     ctx.sched.run_until(ctx.sched.now + 20.0)
     metrics = collect(ctx.log, scenario=NAME, seed=seed, nodes=N, sim_duration_s=20.0,
                      expected_recipients_per_msg=N - 1)
-    return Result(metrics=metrics, mean_dr=metrics.mean_delivery_rate)
+    return Result(
+        metrics=metrics,
+        mean_dr=metrics.mean_delivery_rate,
+        gini=metrics.delivery_rate_gini,
+        fraction_above_half=metrics.fraction_publishers_with_dr_above_half,
+    )
 
 
 def pass_criteria(r: Result) -> bool:
-    # A storm of 100 simultaneous broadcasts tanks delivery — measured here
-    # rather than gated higher. 10%+ mean delivery shows gossip didn't lock up.
-    return r.mean_dr >= 0.10
+    # A storm of 100 simultaneous broadcasts tanks delivery; protocol must
+    # still be operating (not locked up), and the per-publisher distribution
+    # must not be wildly unfair.
+    #   - mean DR >= 10% (gossip didn't lock up)
+    #   - Gini < 0.8 (a few winners is OK; one-winner-takes-all is not)
+    return r.mean_dr >= 0.10 and r.gini < 0.8
 
 
 if __name__ == "__main__":
     r = run()
     r.metrics.write_json(f"results/{NAME}.json")
     r.metrics.pretty()
-    print(f"mean delivery rate: {r.mean_dr:.3f}")
+    print(f"mean delivery rate: {r.mean_dr:.3f}  gini: {r.gini:.3f}  "
+          f"fraction publishers DR>50%: {r.fraction_above_half:.2f}")
     print("PASS" if pass_criteria(r) else "FAIL")

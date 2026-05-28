@@ -3,12 +3,25 @@
 Broadcast a 1MB photo through the mesh. Measures bandwidth + data-path
 behavior of large payloads.
 
+WARNING — possibly optimistic vs hardware: see
+docs/hardware_validation.md HW-3. The simulator delivers a 1MB payload
+in one transport call modulo loss+latency; real Wi-Fi Aware
+fragmentation, per-peer data-path setup, and airtime competition mean
+hardware will be substantially slower.
+
+Set `MESH_REALISM=conservative` for a more pessimistic configuration:
+  - 4x discovery latency
+  - 5x loss for payloads > 256 bytes
+  - 250ms per-receiver data-path setup added to base latency
+
 PASS: payload integrity preserved end-to-end; the 1MB broadcast reaches
->=50% of nodes in a small cluster within 30s.
+>=50% of nodes in a small cluster within 30s (default) or 60s
+(conservative mode).
 """
 from __future__ import annotations
 
 import hashlib
+import os
 from dataclasses import dataclass
 
 from mesh.node import NodeConfig
@@ -22,6 +35,7 @@ NAME = "29_large_payload"
 SEED = 29
 N = 20
 PAYLOAD_SIZE = 1024 * 1024  # 1MB
+CONSERVATIVE = os.getenv("MESH_REALISM") == "conservative"
 
 
 @dataclass
@@ -33,13 +47,27 @@ class Result:
 
 def run(seed: int = SEED) -> Result:
     positions = grid_positions(N, side=100.0, seed=seed)
+    if CONSERVATIVE:
+        channel = ChannelConfig(
+            loss_prob=0.10,                         # 5x baseline
+            discovery_latency_ms=200.0,             # 4x
+            base_latency_ms=450.0,                  # base + per-receiver setup
+            jitter_latency_ms=300.0,
+            density_loss_scale=0.0,
+            mac_contention_threshold=20, mac_collision_prob=0.10,
+        )
+        sim_duration = 60.0
+    else:
+        channel = ChannelConfig(
+            loss_prob=0.02, discovery_latency_ms=50.0,
+            base_latency_ms=200.0, jitter_latency_ms=300.0,
+            density_loss_scale=0.0,
+            mac_contention_threshold=20, mac_collision_prob=0.05,
+        )
+        sim_duration = 30.0
     ctx = Lab.build(
         positions=positions, seed=seed, world_w=100, world_h=100, range_m=25.0,
-        # bigger payloads => longer transmission time + more loss
-        channel=ChannelConfig(loss_prob=0.02, discovery_latency_ms=50.0,
-                              base_latency_ms=200.0, jitter_latency_ms=300.0,
-                              density_loss_scale=0.0,
-                              mac_contention_threshold=20, mac_collision_prob=0.05),
+        channel=channel,
         node_config=lambda nid: NodeConfig(
             gossip=GossipConfig(rebroadcast_probability=1.0, suppression_counter=5, initial_ttl=15),
             antiabuse=None,
@@ -58,11 +86,12 @@ def run(seed: int = SEED) -> Result:
     for nid in ctx.nodes:
         ctx.nodes[nid].on_message(lambda f, n=nid: check(f, n))
     ctx.nodes[0].publish(payload)
-    ctx.sched.run_until(30.0)
+    ctx.sched.run_until(sim_duration)
     got = sum(1 for v in received.values() if v > 0)
-    metrics = collect(ctx.log, scenario=NAME, seed=seed, nodes=N, sim_duration_s=30.0,
+    metrics = collect(ctx.log, scenario=NAME, seed=seed, nodes=N, sim_duration_s=sim_duration,
                      expected_recipients_per_msg=N - 1, bytes_per_frame=PAYLOAD_SIZE + 200,
-                     extra={"integrity_ok": integrity[0], "delivered": got})
+                     extra={"integrity_ok": integrity[0], "delivered": got,
+                            "conservative_mode": CONSERVATIVE})
     return Result(metrics=metrics, delivered=got, integrity_ok=integrity[0])
 
 

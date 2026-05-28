@@ -1,0 +1,20 @@
+{
+  "oracle_version": "1.0.0",
+  "generated_at": "2026-05-27",
+  "generated_on": {
+    "python": "3.13.7",
+    "platform": "darwin",
+    "architecture": "arm64 (Apple Silicon)",
+    "scipy": "see pyproject.toml",
+    "cryptography": "see pyproject.toml"
+  },
+  "guarantee": "The canonical event sequences (kind, node, sorted extras keys) for Group A scenarios are byte-identical on this configuration. Use tests/test_golden_logs.py to verify.",
+  "what_is_NOT_guaranteed": [
+    "Event timestamps (t field) — sensitive to floating-point operation order across CPU architectures",
+    "msg_id values — derived from os.urandom() nonces, not seeded",
+    "matplotlib output — rendering may differ slightly across versions",
+    "Scale scenarios (S07-S10) — run lengths large enough that any subtle nondeterminism compounds"
+  ],
+  "regenerate_with": "python -m tests.regen_golden_logs",
+  "see_also": "docs/determinism.md"
+}

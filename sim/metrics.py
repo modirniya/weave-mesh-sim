@@ -59,6 +59,12 @@ class MetricsReport:
     partitions: list[PartitionEvent] = field(default_factory=list)
     mac_contention_rate: float = 0.0
     sig_verify_count: int = 0
+    # Publisher fairness (spec §28 / Path A Phase 8): when there are multiple
+    # publishers, are delivery rates uniform across them or concentrated in
+    # a few "winners"? Gini coefficient over per-msg DR (0 = perfectly
+    # uniform, 1 = one msg wins everything).
+    delivery_rate_gini: float = 0.0
+    fraction_publishers_with_dr_above_half: float = 0.0
     extra: dict[str, Any] = field(default_factory=dict)
 
     def to_json(self) -> str:
@@ -92,6 +98,24 @@ class MetricsReport:
         if self.drops_by_reason:
             t.add_row("drops", ", ".join(f"{k}={v}" for k, v in self.drops_by_reason.items()))
         c.print(t)
+
+
+def _gini(values: list[float]) -> float:
+    """Gini coefficient over a list of non-negative values.
+
+    0 = perfect equality (all the same), 1 = max inequality (one item gets it all).
+    """
+    if not values:
+        return 0.0
+    s = sorted(values)
+    n = len(s)
+    total = sum(s)
+    if total == 0:
+        return 0.0
+    cumulative = 0.0
+    for i, v in enumerate(s, start=1):
+        cumulative += i * v
+    return (2 * cumulative) / (n * total) - (n + 1) / n
 
 
 def _percentile(values: list[float], pct: float) -> float:
@@ -157,6 +181,11 @@ def collect(
             hop_dist[hop] = hop_dist.get(hop, 0) + 1
 
     mean_dr = statistics.fmean(delivery_rate.values()) if delivery_rate else 0.0
+    dr_values = list(delivery_rate.values())
+    dr_gini = _gini(dr_values)
+    fraction_above_half = (
+        sum(1 for v in dr_values if v > 0.5) / len(dr_values) if dr_values else 0.0
+    )
     bytes_sent = bytes_per_frame * sum(1 for e in log if e.kind in ("publish", "relay"))
     bw = (bytes_sent / max(nodes, 1)) / max(sim_duration_s / 60.0, 1e-9)
 
@@ -180,5 +209,7 @@ def collect(
         partitions=[],  # populated by scenario when it tracks topology
         mac_contention_rate=mac_contention_rate,
         sig_verify_count=sig_verify_count,
+        delivery_rate_gini=dr_gini,
+        fraction_publishers_with_dr_above_half=fraction_above_half,
         extra=extra or {},
     )
