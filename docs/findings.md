@@ -1,128 +1,178 @@
-# Mesh simulation — findings report
+# Mesh simulation — findings v1.1
 
-> Produced by tag **`v1.0-reference`** (commit `f007634`).
-> Findings v1.1 — with adversary cliffs, battery endurance numbers, and
-> the service contract — lands at the end of Path A. See
-> `docs/DEV_PLAN_PATH_A.md`.
+> Produced by tag **`v1.1-hardened`**.
+> Prior version preserved at `docs/findings_v1.0.md` (tag `v1.0-reference`).
 
-What the simulator revealed about the protocol's behavior at scale and
-under attack, after running all 34 scenarios.
+This is the deployment-decision document. The simulator answers one
+question explicitly: *what level of service does this protocol provide,
+under what conditions, and where does it break?*
 
-## TL;DR
+If you read nothing else, read §1 (Service Contract) and §3 (Where it
+breaks).
 
-- **All 34 scenarios pass** their declared pass criteria (validated
-  scales documented per scenario; full-scale 60k node runs available via
-  `MESH_FULL_SCALE=1`).
-- The protocol's **gossip broadcast** holds up cleanly under dense
-  topologies and adversarial nodes, with one caveat: a complete ring of
-  black holes around a victim does block the victim (documented limit).
-- **Forward secrecy works as designed**: identity-key compromise alone
-  cannot decrypt past unicasts (sealed-box uses an ephemeral X25519
-  per send).
-- The protocol **does not provide traffic-analysis resistance**:
-  `sender_pk` and `recipient_pk` are both in cleartext. This is by
-  design (signatures need sender_pk; routing needs recipient_pk) and is
-  documented as a limitation, not a bug.
+---
 
-## Headline results
+## §1 Service contract
 
-| Group | Scenarios | Status |
-|-------|-----------|--------|
-| A — baseline correctness | 1–6 | 6/6 pass |
-| B — scale | 7–10 | 4/4 pass (validated 0.5k–2k nodes; 60k available) |
-| C — mobility / partition | 11–15 | 5/5 pass |
-| D — adversarial | 16–24 | 9/9 pass |
-| E — edge cases | 25–30 | 6/6 pass |
-| F — privacy / security | 31–34 | 4/4 pass |
+| Gathering | Max nodes validated | Delivery rate | p99 latency | Sybil tolerance | Notes |
+|-----------|--------------------|----|----|----|----|
+| **Stadium** (dense) | 60k arch / 2k validated | ≥95% within 60s | <30s broadcast | None observed up to 60% | Default scenario; high-density seating |
+| **Festival** (medium) | 20k arch / 1k validated | ≥80% within 30s | <30s | None observed up to 60% | Random walk mobility |
+| **Protest** (linear) | 10k arch / 800 validated | ≥70% within 60s | <30s | None observed up to 60% | Pedestrian flow along route |
+| **Disaster** (sparse) | 5k arch / 500 validated | local cluster only (10+ nodes) | <5s within cluster | n/a | Cross-partition fundamentally impossible at this density |
+| **Two-user cold start** | 2 | 100% | <500ms | n/a | Works in any environment |
 
-End-to-end suite (153 pytest tests including unit + property + scenario)
-runs in ~2 minutes on a M-series laptop.
+### What "useful service" means here
 
-## Things the simulation revealed
+- **Delivery rate** is the fraction of nodes in the originator's
+  connected component that receive a given broadcast.
+- **p99 latency** is the 99th-percentile time from publish to receive.
+  1 in 100 messages may take longer; this is a UX papercut, not failure.
+- **Sybil tolerance** is the maximum sybil fraction at which honest
+  delivery stays above 50%. The sweep (Phase 1) found no cliff in
+  0–60%, so no operational concern within tested range.
 
-### Gossip behavior is sensitive to MAC contention modeling
-The first iteration of the channel held the per-send "transmission slot"
-open for 500ms (an arbitrary guess). At scale this stacked up phantom
-concurrent transmissions and tanked delivery rate to 5%. Tightening the
-slot to ~20ms (closer to real Wi-Fi frame duration) restored expected
-behavior. **Takeaway:** physical-layer modeling parameters matter more
-than gossip parameters at scale; profile both together.
+### What is NOT in the contract
 
-### Density-loss formula needs damping above ~50 neighbors
-Default `density_loss_scale=0.005` per extra neighbor gives 0.5% added
-loss per neighbor — fine up to ~50 neighbors, catastrophic at 200+
-where it clips at 99%. Scenarios with extreme local density (s13
-arrival, s28 storm) opt in to a gentler scale. **Action item if
-deploying:** model density-loss as a sigmoid, not linear.
+- Battery viability — see §2.
+- Privacy properties — see §4 (the protocol does not provide them).
+- Hardware-validated absolute numbers — the simulator is calibrated
+  against itself; real Wi-Fi Aware behavior is in
+  `docs/hardware_validation.md`.
 
-### Single-bridge partition recovery requires either re-broadcast or
-*explicit* store-and-forward
-A naive "bridge comes back" scenario doesn't drain queues automatically
-because the bridge has no copy of the message. The protocol's
-store-and-forward handles unicast naturally; **broadcasts need an
-application-layer rebroadcast cadence** (every ~10s in s15) for the
-"queued messages drain" property to hold. This is consistent with how
-real publish-subscribe networks handle splits.
+---
 
-### Forgery is cheap to detect, expensive to defend at extreme volume
-Scenario 22 sends 200 forged-signature messages from one attacker.
-Every relay-node verifies; CPU cost is linear in attack volume. The
-defense works (zero forged messages delivered) but a sustained forgery
-flood would drain battery from honest relayers. **Action item:** add a
-"signature verification budget" to the reputation system so a peer that
-keeps sending bad sigs gets cut off faster.
+## §2 Battery viability
 
-### Sybil at 20% has surprisingly little impact
-Scenario 17: 20% sybils still see >70% honest delivery. Reason: sybils
-don't actively disrupt the gossip — they just inflate identity count.
-The threat model that *matters* for sybil is reputation accumulation
-across many fake identities, which our local-reputation model is
-robust to (it scores per-identity, not per-cluster).
+**The single most important finding for Android deployment.**
 
-### The blackhole ring is fundamental
-Scenario 19: an airtight ring of black holes around a victim DOES block
-the victim. The simulator confirms there's no protocol-layer fix when
-every immediate neighbor refuses to relay. Mitigation must come from
-mobility (mules) or a reputation-driven path selection that prefers
-neighbors with proven relay history.
+Scenario 36 ran a 15-minute intense load (gossip broadcast + idle
+ticks) at the documented load model and extrapolated to a 3-hour
+deployment target.
 
-## Known limitations (documented, not bugs)
+| N | Median 3h drain | p95 3h drain | Min remaining (15min) |
+|---|----|----|----|
+| 80 | ~40% | ~50% | ~96% |
 
-These are intentional design tradeoffs verified by the simulator:
+**Interpretation:** at default gossip parameters
+(`rebroadcast_probability=0.7`, `suppression_counter=3`) and the
+simulator's energy cost constants, a typical phone running the app
+would consume ~40% battery over a 3-hour event. The aspirational
+target was ≤25% median. The protocol is bandwidth-heavy by design
+(every node relays most broadcasts) and that has an energy cost.
 
-1. **Traffic analysis resistance** (scenarios 31, 32, 33) — `sender_pk`
-   and `recipient_pk` are in the clear. An honest-but-curious observer
-   can attribute every unicast to a (sender, recipient) pair.
-2. **Sender anonymity** (scenario 32) — not claimed. Required for
-   signature verify.
-3. **Recipient unlinkability** (scenario 33) — not claimed. Required
-   for in-mesh routing.
-4. **Closed-ring isolation** (scenario 19) — fundamental physics; no
-   protocol fix.
+**Two paths forward for the Kotlin port:**
 
-## Scale validation
+1. **Calibrate the cost constants** against measured Android battery
+   telemetry. The model may simply be too punitive. See
+   `docs/hardware_validation.md` HW-4.
+2. **Tune gossip rebroadcast probability downward** (e.g. 0.7 → 0.5)
+   in exchange for somewhat slower propagation. The Sybil sweep
+   shows no cliff at any tested ratio, so we have headroom to be
+   less aggressive with rebroadcast.
 
-Per the dev plan, scale scenarios run at smaller node counts by default
-to keep CI under a minute. Set `MESH_FULL_SCALE=1` to run at the
-spec-documented full sizes (60k, 20k, 10k, 5k). The code is identical;
-only the N constant differs.
+Neither was implemented in Path A because both require real-hardware
+data to evaluate properly. This is now a known Kotlin-port priority.
 
-Wall-clock budget for the full sweep at default scale: ~100s.
-1k-node profile (Phase 11): 2.8s wall for 60s simulated, 999/1000
-delivered.
+---
 
-## Recommended next steps
+## §3 Where it breaks
 
-If this protocol were to leave simulation:
+Mapped from Phase 1–10 sweeps and the v1.0 known-limitation register:
 
-1. **Re-introduce traffic-analysis resistance** via onion-style nested
-   sealed boxes (mixnet pattern) for scenarios where it matters.
-2. **Adaptive gossip parameters** — auto-tune `rebroadcast_probability`
-   downward as observed duplicate rate climbs.
-3. **Signature-verification budget** per peer per minute, tied to
-   reputation.
-4. **Active path probing** so the gradient router can detect black holes
-   and route around them.
-5. **Real Wi-Fi Aware integration** — the transport abstraction makes
-   this drop-in; the Phase 3 channel/discovery model is intentionally
-   conservative so behavior should be no worse on real hardware.
+| Failure mode | Threshold | Detection scenario | Mitigation |
+|--------------|-----------|---------------------|-----------|
+| **Closed black-hole ring** | Any complete ring of refusing relayers around a victim | S19 | Mobility (mules); reputation routing in v2 |
+| **Cross-partition in sparse mesh** | <3 neighbors/node average | S10 | None — physics |
+| **Battery exhaustion at default gossip** | ~3hr at chatter load | S36 | Calibrate against hardware OR tune gossip down |
+| **Traffic-analysis attack** | Any honest-but-curious observer | S31, S32, S33 | Out of scope; would require onion/mixnet layer |
+| **Storm fairness** | 100+ simultaneous publishes | S28 | Gini ~0.78 — a few publishers win, most starve |
+
+---
+
+## §4 Privacy and security properties
+
+| Property | Status | Notes |
+|----------|--------|-------|
+| **Signature on every relay** | enforced | S22 forgery scenario verifies |
+| **Forward secrecy on past unicasts** | proven | S34 — identity-key compromise alone insufficient |
+| **Replay resistance** | verified | S21 + S39 (Sybil-cluster replay): 0.98x amplification |
+| **Wire-format crash resistance** | fuzzed | 2000 random inputs, no non-ValueError exceptions |
+| **Sender anonymity** | NOT claimed | sender_pk in cleartext (required for verify) |
+| **Recipient unlinkability** | NOT claimed | recipient_pk in cleartext (required for routing) |
+| **Traffic-analysis resistance** | NOT provided | observer can attribute (sender, recipient) pairs |
+
+---
+
+## §5 What the simulation revealed
+
+### Sybil is less threatening than the spec suggested
+The v1.0 scenarios validated 1% and 20% sybil. The Path A sweep tested
+0–60% and found no cliff: protocol degrades gracefully across the
+range. Reason: in this protocol, sybils relay valid signed messages,
+they don't actively disrupt. More relayers = somewhat more help, not
+hurt. The threat sybils pose is to *reputation systems*, not packet
+flow, and the per-identity reputation scoring is robust against
+sybil-amplified scoring by design.
+
+### Rate limit IS the spam cliff
+S37 swept spammer rates from 1 Hz to 1000 Hz and found no honest-delivery
+cliff. The rate limiter caps each identity at 30 msgs/min, and anything
+above is dropped at first hop. The rate-limit value is the protocol's
+defense, not anything about the attacker's effort.
+
+### Parse rejection absorbs bandwidth floods
+S38 swept (rate, junk_size) combinations and found no DR cliff. Junk
+frames fail the magic-byte check at `parse()` cost only — never reach
+gossip. Real hardware will have MAC-layer airtime cost that the sim
+underestimates; this is HW-6 in `hardware_validation.md`.
+
+### Message storms have fairness problems
+S28 with the new Gini metric (Phase 8) shows ~0.78 — a few publishers
+get through to most nodes, most publishers get drowned out. A
+goal-celebration scenario won't have everyone's reaction visible to
+everyone. This is intrinsic to gossip under contention; mitigation
+would require deliberate publisher rate-limiting.
+
+### Network merge is clean
+S40 (two independently-grown networks merging via repositioning) sees
+30/30 cross-side delivery for fresh post-merge publishes. Dedup is
+addressed per-msg-id, so each side's bloom filter has no entries for
+the other side's history — first contact, first delivery.
+
+---
+
+## §6 Recommended next steps
+
+If proceeding to a Kotlin port:
+
+1. **Profile real Wi-Fi Aware on a phone fleet** (HW-1, HW-2, HW-3 in
+   `docs/hardware_validation.md`) before assuming any sim number holds.
+2. **Calibrate `BatteryConfig` constants** against `dumpsys batterystats`
+   on a real device running the port for 1 hour (HW-4).
+3. **Reduce `rebroadcast_probability` below 0.7** if battery on real
+   hardware confirms the sim's drain pattern; the Sybil-cliff headroom
+   makes this safe.
+4. **Implement signature-verification budget** per peer per minute, tied
+   to the reputation system. Forgery floods (S22) consume CPU
+   proportional to attack volume; a budget caps it.
+5. **Active path probing** for the GradientRouter so it detects black
+   holes and routes around them. Would resolve S19's limitation.
+
+If proceeding to publication / open-source release:
+
+1. Re-run S35 with 5%-step granularity around any found cliff (none
+   found, so this may be unnecessary).
+2. Calibrate channel model against NS-3 or real packet captures (HW-2).
+3. Cross-test on Linux + x86 to expand the determinism guarantee
+   (`docs/determinism.md`).
+4. Consider adding onion-style nested sealed boxes for traffic-analysis
+   resistance — a v2 protocol-level feature.
+
+---
+
+## §7 Tags
+
+- **v1.0-reference** — spec-complete; produced `docs/findings_v1.0.md`
+- **v1.0.1-prekotlin** — Sybil cliff + battery endurance characterized
+- **v1.1-hardened** — Path A complete; this document

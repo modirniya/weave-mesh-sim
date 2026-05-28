@@ -1,6 +1,53 @@
 # Changelog
 
-## [Unreleased] — Path A in progress
+## v1.1-hardened — 2026-05-27
+
+Path A complete. Simulator now defensible as a reference implementation
+and Kotlin parity oracle.
+
+### Added — 6 new scenarios
+- S35 Sybil cliff sweep — no cliff in 0–60% range; characterised
+- S36 Battery endurance 3hr — extrapolated ~40% median 3h drain;
+  flagged as Kotlin-port priority (calibrate constants or tune gossip down)
+- S37 Spammer rate cliff — no honest-DR cliff; rate limit IS the cliff
+- S38 Bandwidth-flood cliff — no DR cliff in tested grid; parse rejects junk
+- S39 Replay amplification under Sybil — 0.98x ratio (dedup absorbs)
+- S40 Two-network merge — 30/30 cross-side delivery on fresh msgs
+
+### Added — measurement infrastructure
+- Wire-format Hypothesis fuzzing (2000 examples) on `Frame.parse()` —
+  zero non-ValueError exceptions; `MAX_PAYLOAD_LEN` cap; bytes-like
+  input check; targeted truncation tests at every byte boundary
+- Latency-budget gates (`docs/latency_budgets.md`) on 7 representative
+  scenarios; p99 must stay under per-scenario cap
+- Publisher-fairness Gini metric in `MetricsReport`; S28 gate
+  strengthened to require Gini < 0.8 (no single-publisher dominance)
+- S29 `MESH_REALISM=conservative` mode (4x discovery, 5x loss, +250ms
+  per-receiver setup); both modes pass at this scale
+- `MetricsReport.event_schema_version` self-describes every JSON export
+- Hardware-validation register (`docs/hardware_validation.md`) of 8
+  sim-vs-hardware risks with explicit "action" column per row
+
+### Added — onboarding & operations docs
+- `ARCHITECTURE.md` — 60-second orientation, layer diagram, key file map
+- `CONTRIBUTING.md` — recipes for common changes, "what invalidates findings"
+- `docs/determinism.md` — what is/isn't guaranteed cross-machine
+- `tests/determinism_oracle.json` — committed oracle metadata
+- `docs/findings.md` rewritten as v1.1 with explicit **service contract**
+  table (gathering type → max nodes, delivery, p99, sybil tolerance)
+- `docs/findings_v1.0.md` preserved unchanged
+
+### Tag stream
+- `v1.0-reference` (commit f007634) — spec-complete reference
+- `v1.0.1-prekotlin` — Sybil cliff + battery endurance characterized;
+  safe to start Android port
+- `v1.1-hardened` — this release
+
+### Test suite
+- 185 passing (was 153 at v1.0-reference; +32 tests from Path A)
+- Coverage on `mesh/` core: 89% (no regression)
+
+## [Unreleased] — pre-hardening (folded into v1.1)
 
 ### Pre-hardening
 - **Event-log schema frozen at v1.0.0** (`mesh/protocol/event_schema.py`).

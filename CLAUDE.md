@@ -4,7 +4,23 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Status
 
-**Greenfield.** The repo currently contains only `mesh-network-simulation-spec.md` — the authoritative spec. Read it before doing any implementation work; everything below is a quick orientation, not a replacement.
+**v1.1-hardened.** All 34 spec scenarios + 6 Path A additions (S35–S40)
+passing. Read **`ARCHITECTURE.md`** first for orientation,
+**`CONTRIBUTING.md`** for change recipes, **`docs/findings.md`** for the
+service contract. The spec at `mesh-network-simulation-spec.md` is
+the original brief; what was built and learned is documented in `docs/`.
+
+## Before you change X, read Y
+
+| If you're going to… | Read first |
+|---------------------|-----------|
+| Add a scenario | `CONTRIBUTING.md` § "How to add a scenario" |
+| Add an adversary | `CONTRIBUTING.md` § "How to add a new adversary" |
+| Change gossip / channel / scheduler defaults | `CONTRIBUTING.md` § "What invalidates the findings" |
+| Add or rename an event kind | `CONTRIBUTING.md` § "How to add a new event kind", `mesh/protocol/event_schema.py` |
+| Modify the wire format | `tests/test_parse_fuzz.py`, then `mesh/protocol/message.py` |
+| Change a routing strategy | `docs/decisions/004-routing-strategy-default.md` |
+| Start the Kotlin port | `docs/determinism.md` § "What the Kotlin port should mirror" |
 
 ## What this project is
 
