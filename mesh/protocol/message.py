@@ -111,27 +111,41 @@ class Frame:
         return Frame(**d)
 
 
+# Hard upper bound on payload size — defends against attacker-controlled
+# `payload_len` claiming gigabytes. 16 MB is comfortably larger than any
+# legitimate use (scenario 29 is 1 MB) and small enough that an attacker
+# can't OOM us by claiming it.
+MAX_PAYLOAD_LEN = 16 * 1024 * 1024
+
+
 def parse(buf: bytes) -> Frame:
+    if not isinstance(buf, (bytes, bytearray, memoryview)):
+        raise ValueError("input must be bytes-like")
     if len(buf) < _HDR_PRE_SIG_LEN + SIGNATURE_LEN:
         raise ValueError("frame too short")
-    (
-        magic,
-        version,
-        kind,
-        ttl,
-        flags,
-        hop_count,
-        pow_bits,
-        sender_pk,
-        msg_id,
-        nonce,
-        created_ms,
-        payload_len,
-    ) = _HDR_PRE_SIG.unpack_from(buf, 0)
+    try:
+        (
+            magic,
+            version,
+            kind,
+            ttl,
+            flags,
+            hop_count,
+            pow_bits,
+            sender_pk,
+            msg_id,
+            nonce,
+            created_ms,
+            payload_len,
+        ) = _HDR_PRE_SIG.unpack_from(buf, 0)
+    except Exception as e:  # struct.error etc — bytes too short for the slice
+        raise ValueError(f"struct unpack failed: {e}") from e
     if magic != MAGIC:
         raise ValueError("bad magic")
     if version != VERSION:
         raise ValueError(f"unsupported version {version}")
+    if payload_len > MAX_PAYLOAD_LEN:
+        raise ValueError(f"payload_len {payload_len} exceeds MAX_PAYLOAD_LEN")
     sig_off = _HDR_PRE_SIG_LEN
     signature = buf[sig_off : sig_off + SIGNATURE_LEN]
     payload = buf[sig_off + SIGNATURE_LEN : sig_off + SIGNATURE_LEN + payload_len]
