@@ -1,0 +1,13 @@
+{
+  "event_count": 118881,
+  "kind_counts": {
+    "drop_rate_limited": 65940,
+    "publish": 21,
+    "receive_dup": 26040,
+    "receive_new": 420,
+    "relay": 9681,
+    "suppress": 16779
+  },
+  "sha256": "55ded933dea7b7e87a657cfa402e3c1c2540c998eaa8587da3fb203722e2d870",
+  "version": 1
+}

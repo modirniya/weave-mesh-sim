@@ -23,6 +23,7 @@ from typing import Any
 from rich.console import Console
 from rich.table import Table
 
+from mesh.protocol.event_schema import EVENT_SCHEMA_VERSION
 from mesh.protocol.log import EventLog
 
 METRICS_SCHEMA_VERSION = "1.0.0"
@@ -38,6 +39,7 @@ class PartitionEvent:
 @dataclass
 class MetricsReport:
     schema_version: str = METRICS_SCHEMA_VERSION
+    event_schema_version: str = EVENT_SCHEMA_VERSION
     scenario: str = ""
     seed: int = 0
     sim_duration_s: float = 0.0

@@ -1,0 +1,2131 @@
+{
+  "event_count": 337,
+  "events": [
+    {
+      "extras": [],
+      "kind": "publish",
+      "node": 0
+    },
+    {
+      "extras": [
+        "frame_kind",
+        "hop"
+      ],
+      "kind": "receive_new",
+      "node": 1
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 1
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 0
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 0
+    },
+    {
+      "extras": [
+        "frame_kind",
+        "hop"
+      ],
+      "kind": "receive_new",
+      "node": 2
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 2
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 1
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 1
+    },
+    {
+      "extras": [
+        "frame_kind",
+        "hop"
+      ],
+      "kind": "receive_new",
+      "node": 3
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 3
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 1
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 1
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 0
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 0
+    },
+    {
+      "extras": [
+        "frame_kind",
+        "hop"
+      ],
+      "kind": "receive_new",
+      "node": 4
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 4
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 2
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 2
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 2
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 2
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 1
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 1
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 1
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 1
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 3
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 3
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 3
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 3
+    },
+    {
+      "extras": [
+        "frame_kind",
+        "hop"
+      ],
+      "kind": "receive_new",
+      "node": 5
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 5
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 3
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 3
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 1
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 1
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 2
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 2
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 0
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 0
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 2
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 2
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 2
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 2
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 0
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 0
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 4
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 4
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 2
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 2
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 2
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 2
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 4
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 4
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 4
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 4
+    },
+    {
+      "extras": [
+        "frame_kind",
+        "hop"
+      ],
+      "kind": "receive_new",
+      "node": 6
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 6
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 2
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 2
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 1
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 1
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 0
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 0
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 3
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 3
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 4
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 4
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 1
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 1
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 3
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 3
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 3
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 3
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 3
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 3
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 3
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 3
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 1
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 1
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 1
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 1
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 1
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 1
+    },
+    {
+      "extras": [
+        "frame_kind",
+        "hop"
+      ],
+      "kind": "receive_new",
+      "node": 7
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 7
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 3
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 3
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 1
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 1
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 5
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 5
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 1
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 1
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 0
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 0
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 5
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 5
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 3
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 3
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 1
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 1
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 3
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 3
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 1
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 1
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 5
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 5
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 2
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 2
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 2
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 2
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 2
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 2
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 3
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 3
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 3
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 3
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 2
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 2
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 2
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 2
+    },
+    {
+      "extras": [
+        "frame_kind",
+        "hop"
+      ],
+      "kind": "receive_new",
+      "node": 8
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 8
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 2
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 2
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 0
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 0
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 4
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 4
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 6
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 6
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 2
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 2
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 4
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 4
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 2
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 2
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 1
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 1
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 4
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 4
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 0
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 0
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 4
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 4
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 4
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 4
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 2
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 2
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 4
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 4
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 2
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 2
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 1
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 1
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 4
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 4
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 6
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 6
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 0
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 0
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 6
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 6
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 6
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 6
+    },
+    {
+      "extras": [
+        "frame_kind",
+        "hop"
+      ],
+      "kind": "receive_new",
+      "node": 9
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 9
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 4
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 4
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 1
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 1
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 7
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 7
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 3
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 3
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 3
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 3
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 1
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 1
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 5
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 5
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 3
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 3
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 5
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 5
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 3
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 3
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 5
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 5
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 5
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 5
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 5
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 5
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 7
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 7
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 5
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 5
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 7
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 7
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 3
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 3
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 7
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 7
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 5
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 5
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 7
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 7
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 8
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 8
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 5
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 5
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 6
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 6
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 8
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 8
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 1
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 1
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 6
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 6
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 4
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 4
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 4
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 4
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 8
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 8
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 8
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 8
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 6
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 6
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 6
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 6
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 6
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 6
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 4
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 4
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 6
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 6
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 7
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 7
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 8
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 8
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 4
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 4
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 6
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 6
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 7
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 7
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 6
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 6
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 6
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 6
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 8
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 8
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 9
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 9
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 4
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 4
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 9
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 9
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 6
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 6
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 7
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 7
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 6
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 6
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 7
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 7
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 5
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 5
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 7
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 7
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 5
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 5
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 5
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 5
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 9
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 9
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 5
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 5
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 7
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 7
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 7
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 7
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 7
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 7
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 8
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 8
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 7
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 7
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 9
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 9
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 9
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 9
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 7
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 7
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 5
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 5
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 9
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 9
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 6
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 6
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 8
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 8
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 8
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 8
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 7
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 7
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 6
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 6
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 8
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 8
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 9
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 9
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 6
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 6
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 8
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 8
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 8
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 8
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 7
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 7
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 8
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 8
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 9
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 9
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 7
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 7
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 8
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 8
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 9
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 9
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 7
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 7
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 8
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 8
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 8
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 8
+    }
+  ],
+  "kind_counts": {
+    "publish": 1,
+    "receive_dup": 159,
+    "receive_new": 9,
+    "relay": 99,
+    "suppress": 69
+  },
+  "sha256": "e74cafe4ba20c4313f873d46d91f8a140a16deb801e8be0017ea80d61363f7c9",
+  "version": 1
+}

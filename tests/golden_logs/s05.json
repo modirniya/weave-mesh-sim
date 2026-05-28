@@ -1,0 +1,15 @@
+{
+  "event_count": 1,
+  "events": [
+    {
+      "extras": [],
+      "kind": "publish",
+      "node": 1
+    }
+  ],
+  "kind_counts": {
+    "publish": 1
+  },
+  "sha256": "0fffb7726762bb58a4915806eb3e9782649ed173443f46cc0cf32af043bf9c76",
+  "version": 1
+}

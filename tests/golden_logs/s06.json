@@ -1,0 +1,51 @@
+{
+  "event_count": 6,
+  "events": [
+    {
+      "extras": [],
+      "kind": "publish",
+      "node": 1
+    },
+    {
+      "extras": [
+        "frame_kind",
+        "hop"
+      ],
+      "kind": "receive_new",
+      "node": 2
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 2
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 1
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 1
+    },
+    {
+      "extras": [],
+      "kind": "drop_bad_signature",
+      "node": 2
+    }
+  ],
+  "kind_counts": {
+    "drop_bad_signature": 1,
+    "publish": 1,
+    "receive_dup": 1,
+    "receive_new": 1,
+    "relay": 2
+  },
+  "sha256": "ec6d0d398cfc58e1f9129623a770501fbbf6483c5ea5b08526a24f3590608237",
+  "version": 1
+}

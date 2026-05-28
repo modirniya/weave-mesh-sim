@@ -1,0 +1,47 @@
+{
+  "event_count": 5,
+  "events": [
+    {
+      "extras": [],
+      "kind": "publish",
+      "node": 1
+    },
+    {
+      "extras": [
+        "frame_kind",
+        "hop"
+      ],
+      "kind": "receive_new",
+      "node": 2
+    },
+    {
+      "extras": [
+        "hop"
+      ],
+      "kind": "relay",
+      "node": 2
+    },
+    {
+      "extras": [],
+      "kind": "receive_dup",
+      "node": 1
+    },
+    {
+      "extras": [
+        "heard",
+        "ttl_left"
+      ],
+      "kind": "suppress",
+      "node": 1
+    }
+  ],
+  "kind_counts": {
+    "publish": 1,
+    "receive_dup": 1,
+    "receive_new": 1,
+    "relay": 1,
+    "suppress": 1
+  },
+  "sha256": "8d467dc6f5465fc621da370024b5b083d219c0b2110b857109f1856bd43dd6eb",
+  "version": 1
+}
