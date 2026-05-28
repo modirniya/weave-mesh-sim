@@ -1,11 +1,16 @@
 """2D world: node positions + range queries (spec §4, §6.1).
 
-Phase 2 uses a brute-force neighbor scan. Phase 3 swaps in a KDTree.
+Spatial index: scipy.spatial.cKDTree, rebuilt lazily on position changes.
+Obstacle line-of-sight is applied after the candidate set comes back from
+the tree.
 """
 from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+
+import numpy as np
+from scipy.spatial import cKDTree
 
 
 @dataclass(frozen=True)
@@ -19,8 +24,6 @@ class Position:
 
 @dataclass(frozen=True)
 class Obstacle:
-    """Axis-aligned rectangle that blocks line-of-sight (spec §6.1)."""
-
     x0: float
     y0: float
     x1: float
@@ -31,7 +34,6 @@ class Obstacle:
 
 
 def _segment_intersects_rect(a: Position, b: Position, r: Obstacle) -> bool:
-    # Liang-Barsky clipping
     dx, dy = b.x - a.x, b.y - a.y
     p = [-dx, dx, -dy, dy]
     q = [a.x - r.x0, r.x1 - a.x, a.y - r.y0, r.y1 - a.y]
@@ -64,19 +66,46 @@ class World:
         self.range_m = range_m
         self.obstacles: list[Obstacle] = list(obstacles or [])
         self._positions: dict[int, Position] = {}
+        # spatial index — invalidated on any change
+        self._tree: cKDTree | None = None
+        self._tree_ids: list[int] = []
+
+    # --- mutation ---------------------------------------------------------
 
     def add_node(self, node_id: int, position: Position) -> None:
         if node_id in self._positions:
             raise ValueError(f"node {node_id} already present")
         self._positions[node_id] = position
+        self._invalidate()
 
     def remove_node(self, node_id: int) -> None:
-        self._positions.pop(node_id, None)
+        if self._positions.pop(node_id, None) is not None:
+            self._invalidate()
 
     def move(self, node_id: int, position: Position) -> None:
         if node_id not in self._positions:
             raise KeyError(node_id)
         self._positions[node_id] = position
+        self._invalidate()
+
+    def _invalidate(self) -> None:
+        self._tree = None
+
+    def _rebuild(self) -> None:
+        if not self._positions:
+            self._tree = cKDTree(np.empty((0, 2)))
+            self._tree_ids = []
+            return
+        ids = list(self._positions.keys())
+        coords = np.fromiter(
+            (v for nid in ids for v in (self._positions[nid].x, self._positions[nid].y)),
+            dtype=float,
+            count=2 * len(ids),
+        ).reshape(-1, 2)
+        self._tree = cKDTree(coords)
+        self._tree_ids = ids
+
+    # --- queries ----------------------------------------------------------
 
     def position(self, node_id: int) -> Position:
         return self._positions[node_id]
@@ -84,25 +113,27 @@ class World:
     def all_node_ids(self) -> list[int]:
         return list(self._positions.keys())
 
+    def node_count(self) -> int:
+        return len(self._positions)
+
     def has_line_of_sight(self, a: Position, b: Position) -> bool:
         return not any(o.blocks(a, b) for o in self.obstacles)
 
     def neighbors_of(self, node_id: int, max_range: float | None = None) -> set[int]:
-        """Return ids of all nodes within `max_range` of `node_id` with LOS."""
         r = max_range if max_range is not None else self.range_m
         if node_id not in self._positions:
             return set()
+        if self._tree is None:
+            self._rebuild()
+        assert self._tree is not None  # for type checkers
         me = self._positions[node_id]
+        # KDTree returns candidate indices; we still filter by exact distance + LOS
+        idxs = self._tree.query_ball_point([me.x, me.y], r)
         out: set[int] = set()
-        for other_id, pos in self._positions.items():
+        for idx in idxs:
+            other_id = self._tree_ids[idx]
             if other_id == node_id:
                 continue
-            if me.distance_to(pos) > r:
-                continue
-            if not self.has_line_of_sight(me, pos):
-                continue
-            out.add(other_id)
+            if not self.obstacles or self.has_line_of_sight(me, self._positions[other_id]):
+                out.add(other_id)
         return out
-
-    def node_count(self) -> int:
-        return len(self._positions)
