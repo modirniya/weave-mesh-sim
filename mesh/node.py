@@ -41,6 +41,7 @@ from mesh.protocol.unicast import (
     open_unicast,
 )
 from mesh.transport.base import Transport
+from sim.battery import Battery, BatteryConfig
 
 
 @dataclass
@@ -54,6 +55,8 @@ class NodeConfig:
     ack_timeout_s: float = 5.0
     store_and_forward: bool = True
     antiabuse: AntiAbuseConfig | None = field(default_factory=AntiAbuseConfig)
+    battery: BatteryConfig | None = None  # None disables battery accounting
+    low_battery_threshold: float = 0.10  # below this, refuse to relay
 
 
 class Node:
@@ -93,6 +96,10 @@ class Node:
         self._reputation = Reputation(aa.reputation) if aa.reputation else None
         # held messages for store-and-forward (msg_id -> (frame, recipient_pk))
         self._held: dict[bytes, tuple[Frame, bytes]] = {}
+        # battery
+        self.battery: Battery | None = (
+            Battery(self.config.battery) if self.config.battery is not None else None
+        )
         transport.on_frame(self._on_frame)
 
     # --- app API ----------------------------------------------------------
@@ -182,6 +189,8 @@ class Node:
             self._emit("drop_bad_sender_pk", None)
             return
         if self.config.verify_signatures and f.flags & FLAG_SIGNED:
+            if self.battery is not None:
+                self.battery.verify()
             if not verify(f.sender_pk, f.signing_bytes(), f.signature):
                 self._emit("drop_bad_signature", f.msg_id)
                 if self._reputation is not None:
@@ -278,6 +287,10 @@ class Node:
         self.transport.broadcast(ack.to_bytes())
 
     def _maybe_relay(self, f: Frame) -> None:
+        # Low-battery nodes refuse to relay (spec §6.1)
+        if self.battery is not None and self.battery.level < self.config.low_battery_threshold:
+            self._emit("suppress_low_battery", f.msg_id, level=self.battery.level)
+            return
         if f.kind == KIND_BROADCAST:
             heard = self._heard_counts.get(f.msg_id, 1)
             if not self._gossip.should_rebroadcast(heard, f.ttl - 1):
@@ -285,6 +298,8 @@ class Node:
                 return
             relayed = f.with_(ttl=f.ttl - 1, hop_count=f.hop_count + 1)
             self._emit("relay", relayed.msg_id, hop=relayed.hop_count)
+            if self.battery is not None:
+                self.battery.send_frame(len(relayed.to_bytes()))
             self.transport.broadcast(relayed.to_bytes())
             return
         # unicast or ack
