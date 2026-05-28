@@ -8,6 +8,16 @@ from typing import Callable
 
 from mesh.crypto import Identity, SessionKeypair, message_id, verify
 from mesh.crypto.identity import PUBKEY_LEN
+from mesh.protocol.antiabuse import (
+    AntiAbuseConfig,
+    PoWConfig,
+    RateLimitConfig,
+    RateLimiter,
+    Reputation,
+    ReputationConfig,
+    compute_pow,
+    verify_pow,
+)
 from mesh.protocol.dedup import BloomDedup
 from mesh.protocol.gossip import GossipConfig, GossipPolicy
 from mesh.protocol.log import EventLog
@@ -43,6 +53,7 @@ class NodeConfig:
     router: UnicastRouter | None = None
     ack_timeout_s: float = 5.0
     store_and_forward: bool = True
+    antiabuse: AntiAbuseConfig | None = field(default_factory=AntiAbuseConfig)
 
 
 class Node:
@@ -75,6 +86,11 @@ class Node:
         self.session_directory: dict[bytes, bytes] = {}
         # router selection
         self._router = self.config.router or EpidemicRouter()
+        # anti-abuse
+        aa = self.config.antiabuse or AntiAbuseConfig(rate_limit=None, pow=None, reputation=None)
+        self._rate_limiter = RateLimiter(aa.rate_limit) if aa.rate_limit else None
+        self._pow = aa.pow
+        self._reputation = Reputation(aa.reputation) if aa.reputation else None
         # held messages for store-and-forward (msg_id -> (frame, recipient_pk))
         self._held: dict[bytes, tuple[Frame, bytes]] = {}
         transport.on_frame(self._on_frame)
@@ -92,12 +108,18 @@ class Node:
     def publish(self, payload: bytes) -> Frame:
         nonce = os.urandom(16)
         mid = message_id(payload, self.identity.public_bytes, nonce)
+        pow_bits = self._pow.difficulty_bits if self._pow else 0
+        if pow_bits > 0:
+            pow_nonce = compute_pow(mid, pow_bits)
+            # PoW nonce lives in the last 8 bytes of the wire nonce field
+            nonce = nonce[:8] + pow_nonce
+            mid = message_id(payload, self.identity.public_bytes, nonce)
         f = Frame(
             kind=KIND_BROADCAST,
             ttl=self.config.gossip.initial_ttl,
             flags=FLAG_SIGNED,
             hop_count=0,
-            pow_bits=0,
+            pow_bits=pow_bits,
             sender_pk=self.identity.public_bytes,
             msg_id=mid,
             nonce=nonce,
@@ -162,7 +184,30 @@ class Node:
         if self.config.verify_signatures and f.flags & FLAG_SIGNED:
             if not verify(f.sender_pk, f.signing_bytes(), f.signature):
                 self._emit("drop_bad_signature", f.msg_id)
+                if self._reputation is not None:
+                    self._reputation.report_bad(f.sender_pk)
                 return
+        # PoW check (if frame declares pow_bits, verify it matches)
+        if f.pow_bits > 0:
+            pow_nonce = f.nonce[8:16]
+            if not verify_pow(f.msg_id, pow_nonce, f.pow_bits):
+                self._emit("drop_bad_pow", f.msg_id)
+                if self._reputation is not None:
+                    self._reputation.report_bad(f.sender_pk)
+                return
+        # Rate limit per sender identity
+        if self._rate_limiter is not None:
+            if not self._rate_limiter.allow(f.sender_pk, self._now()):
+                self._emit("drop_rate_limited", f.msg_id)
+                if self._reputation is not None:
+                    self._reputation.report_bad(f.sender_pk)
+                return
+        # Reputation gate
+        if self._reputation is not None and not self._reputation.is_trusted(f.sender_pk):
+            self._emit("drop_low_reputation", f.msg_id)
+            return
+        if self._reputation is not None:
+            self._reputation.report_good(f.sender_pk)
         # learn directory: identity -> identity (we always know our own session pk
         # for ourselves; for others we will piggy-back via a separate "advert" later)
         # For now record identity->identity (self assertion).
