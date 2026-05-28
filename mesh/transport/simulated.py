@@ -73,7 +73,10 @@ class SimulatedTransport(Transport):
         for nid in neigh:
             self._deliver(nid, frame, density, in_area)
         # release the tx slot after the longest possible latency
-        self._scheduler.schedule(0.5, lambda: self._channel.end_tx(self._node_id))
+        # End the tx slot after a realistic frame duration (~10ms airtime +
+        # propagation jitter). Keeping this short prevents serial relays at
+        # the same node from artificially counting as concurrent transmissions.
+        self._scheduler.schedule(0.02, lambda: self._channel.end_tx(self._node_id))
 
     def send(self, neighbor_id: int, frame: bytes) -> None:
         neigh = self.neighbors()
@@ -84,7 +87,10 @@ class SimulatedTransport(Transport):
         self._channel.begin_tx(self._node_id)
         in_area = self._channel.concurrent_tx_in_area(self._node_id, neigh)
         self._deliver(neighbor_id, frame, len(neigh), in_area)
-        self._scheduler.schedule(0.5, lambda: self._channel.end_tx(self._node_id))
+        # End the tx slot after a realistic frame duration (~10ms airtime +
+        # propagation jitter). Keeping this short prevents serial relays at
+        # the same node from artificially counting as concurrent transmissions.
+        self._scheduler.schedule(0.02, lambda: self._channel.end_tx(self._node_id))
 
     def on_frame(self, handler: FrameHandler) -> None:
         self._handler = handler
