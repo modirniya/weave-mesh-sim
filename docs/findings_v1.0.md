@@ -2,8 +2,8 @@
 
 > Produced by tag **`v1.0-reference`** (commit `f007634`).
 > Findings v1.1 — with adversary cliffs, battery endurance numbers, and
-> the service contract — lands at the end of Path A. See
-> `docs/DEV_PLAN_PATH_A.md`.
+> the service contract — is the current `docs/findings.md`. The Path A
+> plan that produced it is archived at `docs/archive/DEV_PLAN_pathA.md`.
 
 What the simulator revealed about the protocol's behavior at scale and
 under attack, after running all 34 scenarios.
